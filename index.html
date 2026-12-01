@@ -20,11 +20,14 @@
       <span class="brand-name">Aevum&nbsp;Guard</span>
     </a>
     <nav class="site-nav" aria-label="Page sections">
-      <a href="#problem">The problem</a>
-      <a href="#how">How it works</a>
-      <a href="#guard-check">Try the guard</a>
+      <a href="#problem">Problem</a>
+      <a href="#how">How</a>
+      <a href="#guard-check">Guard</a>
       <a href="#contract">Contract</a>
+      <a href="#walk">Walk</a>
+      <a href="#results">Results</a>
       <a href="#testnet">Testnet</a>
+      <a href="#limits">Limits</a>
     </nav>
     <a class="btn btn-ghost" href="https://github.com/MSAbhishek22/aevum-guard">View the repo</a>
   </div>
@@ -80,6 +83,11 @@
           <h3>No proof after the fact</h3>
           <p>A transfer on its own says money moved. It does not say who allowed it, under which rule, or whether the rule was followed. That proof has to be built in.</p>
         </article>
+      </div>
+      <div class="evidence reveal">
+        <h3>The problem, with receipts</h3>
+        <p><strong>$2.2 billion</strong> in crypto was stolen in 2024 across 303 hacking incidents — and <strong>compromised private keys were the largest single cause: 43.8%</strong> of everything stolen. A stolen key is a wallet with no guard on it. <cite>— Chainalysis, <a href="https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2025/">2025 Crypto Crime Report</a></cite></p>
+        <p>The FBI&rsquo;s IC3 counted <strong>149,686 cryptocurrency complaints and $9.3 billion in reported losses</strong> in the United States alone in 2024 — up 66% in one year. <cite>— FBI, <a href="https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf">2024 IC3 Annual Report</a> (PDF)</cite></p>
       </div>
     </div>
   </section>
@@ -219,6 +227,60 @@
     </div>
   </section>
 
+  <!-- ============ ONE PAYMENT, WALKED ============ -->
+  <section class="section" id="walk" aria-labelledby="walk-heading">
+    <div class="wrap">
+      <p class="eyebrow">One payment, walked</p>
+      <h2 id="walk-heading" class="reveal">One payment, walked from fund to receipt.</h2>
+      <p class="section-lede reveal">This is the guard demo — the &ldquo;Open the guard demo&rdquo; button above — driven end to end on 1 Dec 2026 with its own controls. Nothing staged, nothing redrawn. One owner, <strong>Abhishek</strong>; one concrete payment: <strong>120 tUSD8 to the design contributor for the challenge poster</strong>. The demo makes no chain calls — and the last beat shows exactly where the walk stops, and why.</p>
+      <div class="walk-grid">
+        <figure class="walk-fig reveal">
+          <img src="walk/01-fund.jpg" alt="The guard demo after funding: guarded balance reads 1,000.00 tUSD8, with the message 'Funded 1000.00 tUSD8 (demo).'" loading="lazy">
+          <figcaption><span class="beat">Beat 1</span> The guard starts empty. Abhishek funds it with 1,000 tUSD8 of test money — and the funding itself becomes a receipt on the Ledger Spine.</figcaption>
+        </figure>
+        <figure class="walk-fig reveal">
+          <img src="walk/02-limit.jpg" alt="The limits form filled for the contributor's address: per-transaction 500, per-day 1,000, per-week 2,500, category contributors, with the message 'Limit saved.'" loading="lazy">
+          <figcaption><span class="beat">Beat 2</span> Before anyone can be paid, the owner writes the rule: the contributor may receive at most 500 at a time, 1,000 a day, 2,500 a week. No limit, no payment — that is the whole design.</figcaption>
+        </figure>
+        <figure class="walk-fig reveal">
+          <img src="walk/03-key.jpg" alt="The session-key form granting the agent's key: scope agent-ops, maximum 100 per transaction, expiry 24 hours, with the message 'Session granted.'" loading="lazy">
+          <figcaption><span class="beat">Beat 3</span> The agent gets a key, not the wallet: scope <em>agent-ops</em> only, at most 100 per transaction, dead in 24 hours — with a REVOKE button sitting beside it.</figcaption>
+        </figure>
+        <figure class="walk-fig reveal">
+          <img src="walk/04-pay.jpg" alt="The pay form after paying: recipient is the contributor, amount 120, category contributors, pre-check reading 'Within caps', and the message 'Paid 120.00 tUSD8 (demo receipt appended to the spine).'" loading="lazy">
+          <figcaption><span class="beat">Beat 4</span> The poster is delivered, and the owner pays 120 tUSD8. The pre-check runs the same checks <code>pay()</code> runs on-chain and passes it — the payment lands as receipt #5.</figcaption>
+        </figure>
+        <figure class="walk-fig reveal">
+          <img src="walk/05-overspend.jpg" alt="The pay form filled with 1,001 tUSD8, refused in red: 'Blocked: OverPerTxCap — per-tx cap is 500.'" loading="lazy">
+          <figcaption><span class="beat">Beat 5</span> Then the overspend: 1,001 tUSD8 — the daily cap plus one. The guard refuses before anything moves and names the first rule it breaks: <code>OverPerTxCap</code>. On-chain, this refusal is the revert.</figcaption>
+        </figure>
+        <figure class="walk-fig reveal">
+          <img src="walk/06-verify.jpg" alt="The audit trail as a flat ledger: five receipts — SAMPLE payment, FUNDED 1000, LIMIT_SET 500, SESSION_GRANTED 100, PAYMENT 120 — beside the verdict 'CHAIN PASS — 5 receipts linked'." loading="lazy">
+          <figcaption><span class="beat">Beat 6</span> Anyone can audit the morning: Verify chain re-walks all 5 receipts and passes — every receipt still links to the one before it. On-chain, the same check is one call: <code>verifyChain</code>.</figcaption>
+        </figure>
+        <figure class="walk-fig walk-blocked reveal">
+          <img src="walk/07-blocked.jpg" alt="The testnet facts on this page: chain 44005, the tUSD8 token address, the faucet link — and 'Contract address: Not deployed yet.'" loading="lazy">
+          <figcaption><span class="beat">Beat 7 — BLOCKED</span> And here the walk stops. The same payment cannot run on the real testnet yet: the contract is written and tested but not deployed, because the QDay faucet that funds deployment is paused and holds 0 tQDAY (checked on-chain, 1 Dec 2026). That switch belongs to the organisers, not the code — the deploy script is written and waiting.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="section section-dark" id="results" aria-labelledby="results-heading">
+    <div class="wrap">
+      <p class="eyebrow">Results — counted, with the method</p>
+      <h2 id="results-heading" class="reveal">What has actually been measured.</h2>
+      <p class="section-lede reveal">Every number here is counted from something that ran: the test suite, the walked demo above, or an on-chain read. Where a count is zero because something is blocked, it is printed as zero — not quietly dropped.</p>
+      <ul class="hero-facts reveal" aria-label="Counted results">
+        <li><strong>24/24</strong><span>contract tests pass. Method: <code>npx hardhat test</code> — Hardhat, local in-process network, solc 0.8.24. First run 17 Nov 2026; re-run 1 Dec 2026, same result. Covers caps and day/week window rollover, session scope, expiry and revoke, chain verify and tamper index, a reentrancy attempt, zero-amount rejection.</span></li>
+        <li><strong>7 beats</strong><span>walked end to end in the demo (gallery above): 6 completed, 1 blocked at the chain step. Driven 1 Dec 2026, zero page errors.</span></li>
+        <li><strong>5/5</strong><span>receipts chain-verified in the walk&rsquo;s own audit — demo FNV-1a hash. The keccak256 version is the contract&rsquo;s <code>verifyChain</code>, covered by tests A21–A22.</span></li>
+        <li><strong>0</strong><span>testnet integration tests run — blocked on deployment (faucet paused). See Honest limits.</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ============ TESTNET ============ -->
   <section class="section" id="testnet" aria-labelledby="testnet-heading">
     <div class="wrap">
@@ -236,6 +298,23 @@
       <div class="link-row reveal">
         <a class="btn btn-gold" href="ui/index.html">Open the guard demo</a>
         <a class="btn btn-glass" href="https://github.com/MSAbhishek22/aevum-guard">Repo — github.com/MSAbhishek22/aevum-guard</a>
+      </div>
+    </div>
+  </section>
+  <!-- ============ HONEST LIMITS ============ -->
+  <section class="section section-dark" id="limits" aria-labelledby="limits-heading">
+    <div class="wrap">
+      <p class="eyebrow">Honest limits</p>
+      <h2 id="limits-heading" class="reveal">What this does not claim.</h2>
+      <div class="pay-flow reveal">
+        <ol class="flow-list limits-list">
+          <li><span class="flow-check"><strong>Not deployed — and the blocker is named.</strong> The contract has never run on the Aevum testnet. Deployment needs testnet gas, and the QDay faucet contract is paused and holds 0 tQDAY; the faucet website also asks claimants to hold a mainnet balance, which this builder will not buy. Both facts were checked on-chain on 1 Dec 2026; the full audit is in the repo at <code>docs/FAUCET_ALTERNATIVES.md</code>. The deploy script (<code>scripts/deploy.js</code>) is written and waiting.</span></li>
+          <li><span class="flow-check"><strong>The trial is token-blocked.</strong> No tUSD8 has ever moved through Aevum Guard. Every balance, payment and receipt on this page and in the demo is local demo state, labelled as such.</span></li>
+          <li><span class="flow-check"><strong>The demo is a mirror, not the chain.</strong> Its Ledger Spine uses a small FNV-1a demo hash so the page needs no libraries; the contract chains receipts with keccak256. The demo&rsquo;s Pay button also acts as the owner — session keys can be granted and revoked in the demo, but the demo does not spend through one. On-chain, <code>pay()</code> does enforce a key&rsquo;s scope, cap, expiry and revocation (tests A13–A17).</span></li>
+          <li><span class="flow-check"><strong>Tests are local.</strong> The 24 contract tests run on Hardhat&rsquo;s in-process network, not against the live testnet. Integration tests (section B of the repo&rsquo;s test plan): 0 run — they cannot run before deployment.</span></li>
+          <li><span class="flow-check"><strong>tUSD8 decimals are still unconfirmed.</strong> The contract is decimals-agnostic; the demo&rsquo;s two-decimal display is a demo choice until <code>decimals()</code> is read from the token contract on-chain.</span></li>
+          <li><span class="flow-check"><strong>No users yet.</strong> Nobody uses Aevum Guard. It is a solo challenge build for the Aevum Builder Challenge #1 — testnet only, and tUSD8 has no real value.</span></li>
+        </ol>
       </div>
     </div>
   </section>

@@ -438,6 +438,57 @@ p { margin: 0 0 1em; }
 .footer-note { font-size: 0.92rem; }
 .footer-inner strong { color: var(--bone); }
 
+/* ---------- problem evidence ---------- */
+.evidence {
+  margin-top: 28px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-left: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+.evidence h3 { margin-bottom: 10px; }
+.evidence p { color: var(--bone-dim); margin-bottom: 10px; }
+.evidence p:last-child { margin-bottom: 0; }
+.evidence strong { color: var(--bone); }
+.evidence cite { font-style: normal; font-size: 0.92rem; }
+
+/* ---------- the walk (storyboard gallery) ---------- */
+.walk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 22px;
+}
+.walk-fig {
+  margin: 0;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.walk-fig img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.walk-fig figcaption { padding-top: 14px; color: var(--bone-dim); font-size: 0.98rem; }
+.walk-fig figcaption .beat {
+  display: block;
+  font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+.walk-fig figcaption strong, .walk-fig figcaption em { color: var(--bone); }
+.walk-blocked { border-color: rgba(224, 108, 90, 0.55); }
+.walk-blocked figcaption .beat { color: var(--red); }
+
+/* honest limits list: long items read better stacked under their number */
+.limits-list li { align-items: baseline; }
+.limits-list .flow-check strong { color: var(--bone); }
+
 /* ---------- small screens ---------- */
 @media (max-width: 720px) {
   body { font-size: 16px; }
@@ -453,4 +504,6 @@ p { margin: 0 0 1em; }
   .diorama canvas { height: 300px; }
   .footer-key canvas { width: 170px; height: 110px; }
   .pay-flow { padding: 22px; }
+  .walk-grid { grid-template-columns: 1fr; }
+  .walk-fig { padding: 12px; }
 }
